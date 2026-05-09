@@ -1,0 +1,115 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap");
+@import "tailwindcss";
+
+:root {
+  --font-inter: "Inter";
+  --font-playfair: "Playfair Display";
+  --background: #fff9f2;
+  --foreground: #2a2018;
+  --card: #fffdf8;
+  --card-foreground: #2a2018;
+  --primary: #d9822b;
+  --primary-foreground: #2a2018;
+  --secondary: #8ba888;
+  --secondary-foreground: #112015;
+  --accent: #c74a3b;
+  --accent-foreground: #fff8f3;
+  --border: #eadfcd;
+  --ring: #f59e0b;
+  --muted: #f3e9d9;
+  --muted-foreground: #5f4b3d;
+  --radius: 1rem;
+  --shadow-soft: 0 1px 4px rgba(120, 80, 30, 0.06), 0 12px 30px rgba(85, 49, 24, 0.06);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-playfair);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(120, 80, 30, 0.16) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+h1 {
+  font-family: var(--font-playfair), serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-inter), sans-serif;
+}
+
+* {
+  border-color: var(--border);
+}
+
+
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tag-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.page-shell {
+  animation: page-in 220ms ease-out both;
+}
+
+.tag-appear {
+  animation: tag-in 180ms ease-out both;
+}

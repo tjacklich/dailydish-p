@@ -1,0 +1,238 @@
+export const PREVIEW_RECIPE_SCHEMA = {
+  name: "recipe_previews",
+  strict: true,
+  schema: {
+    type: "object",
+    properties: {
+      recipes: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            name: { type: "string" },
+            description: { type: "string" },
+            cuisine: { type: "string" },
+            proteinType: { type: "string" },
+            calories: { type: "number" },
+            protein: { type: "number" },
+            carbs: { type: "number" },
+            fat: { type: "number" },
+            cookingMethod: {
+              type: "string",
+              enum: [
+                "stir-fry",
+                "baked",
+                "skillet",
+                "slow-cooker",
+                "grilled",
+                "one-pot",
+                "sheet-pan",
+                "instant-pot",
+                "roasted",
+                "braised",
+              ],
+            },
+            texture: {
+              type: "string",
+              enum: ["saucy", "crispy", "creamy", "brothy", "dry", "crunchy"],
+            },
+            flavorProfile: {
+              type: "string",
+              enum: [
+                "savory",
+                "spicy",
+                "sweet-savory",
+                "smoky",
+                "tangy",
+                "herb-forward",
+                "umami",
+                "mild",
+              ],
+            },
+            mealFormat: {
+              type: "string",
+              enum: [
+                "bowl",
+                "pasta",
+                "taco",
+                "sheet-pan",
+                "curry",
+                "salad",
+                "stew",
+                "sandwich",
+                "stir-fry-plate",
+                "casserole",
+              ],
+            },
+            effortLevel: {
+              type: "string",
+              enum: ["very-easy", "moderate", "involved"],
+            },
+          },
+          required: [
+            "name",
+            "description",
+            "cuisine",
+            "proteinType",
+            "calories",
+            "protein",
+            "carbs",
+            "fat",
+            "cookingMethod",
+            "texture",
+            "flavorProfile",
+            "mealFormat",
+            "effortLevel",
+          ],
+          additionalProperties: false,
+        },
+      },
+    },
+    required: ["recipes"],
+    additionalProperties: false,
+  },
+};
+
+export const FULL_RECIPE_SCHEMA = {
+  name: "full_recipes",
+  strict: true,
+  schema: {
+    type: "object",
+    properties: {
+      recipes: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            name: { type: "string" },
+            description: { type: "string" },
+            cuisine: { type: "string" },
+            proteinType: { type: "string" },
+            calories: { type: "number" },
+            protein: { type: "number" },
+            carbs: { type: "number" },
+            fat: { type: "number" },
+            cookingMethod: {
+              type: "string",
+              enum: [
+                "stir-fry",
+                "baked",
+                "skillet",
+                "slow-cooker",
+                "grilled",
+                "one-pot",
+                "sheet-pan",
+                "instant-pot",
+                "roasted",
+                "braised",
+              ],
+            },
+            texture: {
+              type: "string",
+              enum: ["saucy", "crispy", "creamy", "brothy", "dry", "crunchy"],
+            },
+            flavorProfile: {
+              type: "string",
+              enum: [
+                "savory",
+                "spicy",
+                "sweet-savory",
+                "smoky",
+                "tangy",
+                "herb-forward",
+                "umami",
+                "mild",
+              ],
+            },
+            mealFormat: {
+              type: "string",
+              enum: [
+                "bowl",
+                "pasta",
+                "taco",
+                "sheet-pan",
+                "curry",
+                "salad",
+                "stew",
+                "sandwich",
+                "stir-fry-plate",
+                "casserole",
+              ],
+            },
+            effortLevel: {
+              type: "string",
+              enum: ["very-easy", "moderate", "involved"],
+            },
+            reheatQuality: {
+              type: "string",
+              enum: ["excellent", "good", "fair"],
+            },
+            prepTime: { type: "number" },
+            cookTime: { type: "number" },
+            servings: { type: "number" },
+            ingredients: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  name: { type: "string" },
+                  quantity: { type: "number" },
+                  unit: { type: "string" },
+                  category: {
+                    type: "string",
+                    enum: [
+                      "Meat & Seafood",
+                      "Produce",
+                      "Dairy & Eggs",
+                      "Pantry",
+                      "Spices",
+                      "Other",
+                    ],
+                  },
+                },
+                required: ["name", "quantity", "unit", "category"],
+                additionalProperties: false,
+              },
+            },
+            instructions: { type: "array", items: { type: "string" } },
+          },
+          required: [
+            "name",
+            "description",
+            "cuisine",
+            "proteinType",
+            "calories",
+            "protein",
+            "carbs",
+            "fat",
+            "cookingMethod",
+            "texture",
+            "flavorProfile",
+            "mealFormat",
+            "effortLevel",
+            "reheatQuality",
+            "prepTime",
+            "cookTime",
+            "servings",
+            "ingredients",
+            "instructions",
+          ],
+          additionalProperties: false,
+        },
+      },
+    },
+    required: ["recipes"],
+    additionalProperties: false,
+  },
+};
+
+// Same as FULL_RECIPE_SCHEMA — used for modify-recipe and parse-recipe
+export const SINGLE_RECIPE_SCHEMA = {
+  name: "single_recipe",
+  strict: true,
+  schema: {
+    // Same shape as one item from FULL_RECIPE_SCHEMA.schema.properties.recipes.items
+    // but wrapped at the top level (not in an array)
+    ...FULL_RECIPE_SCHEMA.schema.properties.recipes.items,
+  },
+};
